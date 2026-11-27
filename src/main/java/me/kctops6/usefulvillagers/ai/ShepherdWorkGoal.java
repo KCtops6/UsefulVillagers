@@ -19,6 +19,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.AABB;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.items.ItemHandlerHelper;
+import net.minecraft.world.entity.schedule.Activity;
 
 import java.util.EnumSet;
 import java.util.List;
@@ -34,9 +35,10 @@ public class ShepherdWorkGoal extends Goal {
 
     @Override
     public boolean canUse() {
+        if (!villager.level().isDay()) return false;
+        if (villager.getBrain().isActive(Activity.REST)) return false;
         if (villager.level().isClientSide()) return false;
         if (villager.getVillagerData().getProfession() != VillagerProfession.SHEPHERD) return false;
-        if (villager.level().isNight() || villager.isSleeping()) return false;
 
         if (cooldown > 0) {
             cooldown--;

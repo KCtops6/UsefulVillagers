@@ -21,6 +21,7 @@ import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.items.ItemHandlerHelper;
+import net.minecraft.world.entity.schedule.Activity;
 
 import java.util.EnumSet;
 
@@ -35,9 +36,10 @@ public class FarmerWorkGoal extends Goal {
 
     @Override
     public boolean canUse() {
+        if (!villager.level().isDay()) return false;
+        if (villager.getBrain().isActive(Activity.REST)) return false;
         if (villager.level().isClientSide()) return false;
-        if (villager.getVillagerData().getProfession() != VillagerProfession.FARMER) return false; // (Use appropriate profession for Shepherd/Butcher)
-        if (villager.level().isNight() || villager.isSleeping()) return false;
+        if (villager.getVillagerData().getProfession() != VillagerProfession.FARMER) return false;
 
         if (cooldown > 0) {
             cooldown--;
